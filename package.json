@@ -1,6 +1,6 @@
 {
   "name": "feeddo-react-native",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Feeddo React Native SDK - A lightweight Intercom alternative for React Native. AI-powered customer support, live chat, and feedback widget.",
   "main": "dist/index.js",
   "module": "dist/index.js",
