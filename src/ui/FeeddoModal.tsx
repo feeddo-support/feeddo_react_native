@@ -277,7 +277,13 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   screenWrapper: {
-    ...StyleSheet.absoluteFillObject,
+    // Explicit 100% dimensions instead of absoluteFillObject: on RN Fabric Modals,
+    // top/bottom: 0 can remain 0-height after RCTModalHostView resolves initial size.
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    width: '100%',
+    height: '100%',
   },
   hiddenScreen: {
     opacity: 0,
