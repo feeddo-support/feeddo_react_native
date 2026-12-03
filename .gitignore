@@ -1,0 +1,69 @@
+# Dependencies
+node_modules/
+example/node_modules/
+
+# Compiled TypeScript output (built on prepublishOnly for npm)
+dist/
+.tmp-test/
+*.tsbuildinfo
+
+# npm packages & logs
+*.tgz
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Android / Gradle
+android/build/
+android/.gradle/
+android/.cxx/
+android/captures/
+android/.externalNativeBuild/
+android/local.properties
+local.properties
+*.iml
+*.apk
+*.aab
+*.ap_
+*.dex
+example/android/build/
+example/android/.gradle/
+example/android/local.properties
+
+# iOS / Xcode / CocoaPods
+ios/build/
+ios/Pods/
+*.xcworkspace/
+*.xcuserdata/
+*.xcuserstate
+DerivedData/
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+example/ios/build/
+example/ios/Pods/
+
+# Credentials & Environment
+.env
+.env.*
+*.p8
+*.p12
+*.jks
+*.keystore
+google-services.json
+**/google-services.json
+GoogleService-Info.plist
+**/GoogleService-Info.plist
+
+# Tests & coverage
+coverage/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

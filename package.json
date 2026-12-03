@@ -1,0 +1,58 @@
+{
+  "name": "feeddo-react-native",
+  "version": "0.1.0",
+  "description": "Feeddo React Native SDK - A lightweight Intercom alternative for React Native. AI-powered customer support, live chat, and feedback widget.",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "src",
+    "ios",
+    "android/build.gradle",
+    "android/src",
+    "feeddo-react-native.podspec",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "test": "rm -rf .tmp-test && tsc -p tsconfig.test.json && node --require ./test/setup-mocks.cjs --test .tmp-test/test/*.test.js && rm -rf .tmp-test",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "feeddo",
+    "react-native",
+    "customer-support",
+    "live-chat",
+    "feedback",
+    "intercom-alternative",
+    "community-board",
+    "bug-tracking",
+    "ai-agent"
+  ],
+  "author": "Feeddo Support",
+  "license": "MIT",
+  "homepage": "https://feeddo.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/feeddo-support/feeddo_react_native"
+  },
+  "peerDependencies": {
+    "@react-native-async-storage/async-storage": ">=1.15.0",
+    "react": ">=17.0.0",
+    "react-native": ">=0.65.0"
+  },
+  "peerDependenciesMeta": {
+    "@react-native-async-storage/async-storage": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "react": "^19.3.1",
+    "react-native": "^0.88.1",
+    "typescript": "^5.4.5"
+  }
+}
