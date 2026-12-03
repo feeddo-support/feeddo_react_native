@@ -304,9 +304,11 @@ export const TaskDetailsSheet: React.FC<TaskDetailsSheetProps> = ({
                 </Text>
 
                 {/* Description */}
-                <Text style={[styles.description, { color: theme.colors.textSecondary }]}>
-                  {task.description}
-                </Text>
+                {Boolean(task.description?.trim()) && (
+                  <Text style={[styles.description, { color: theme.colors.textSecondary }]}>
+                    {task.description}
+                  </Text>
+                )}
 
                 {/* Vote Buttons */}
                 <View style={styles.votesRow}>

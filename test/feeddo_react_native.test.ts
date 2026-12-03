@@ -5,6 +5,8 @@ import {
   Feeddo,
   FeeddoPushProvider,
   FeeddoPushNotificationApns,
+  FeeddoTheme,
+  TaskCard,
   DeviceInfoHelper,
   MediaHelper,
   StorageHelper,
@@ -536,5 +538,63 @@ describe('Feeddo React Native SDK Parity', () => {
     unsubBanner();
     unsubModal();
     unsubUnread();
+  });
+
+  it('truncates task description to 2 lines with ellipsis on TaskCard and triggers onTap', () => {
+    const fullDescription =
+      'First paragraph about the bug.\n\nSecond paragraph with full reproduction steps and extra details.';
+    let tapped = false;
+
+    const tree: any = (TaskCard as any)({
+      task: {
+        id: 'task-1',
+        title: 'Dark mode contrast issue',
+        description: fullDescription,
+        status: 'todo',
+        priority: 'medium',
+        type: 'bug',
+        upvoteCount: 5,
+        commentCount: 2,
+        myVote: null,
+        comments: [],
+        isOwner: true,
+      },
+      theme: FeeddoTheme.dark(),
+      onTap: () => {
+        tapped = true;
+      },
+    });
+
+    const texts: any[] = [];
+    const walk = (node: any) => {
+      if (!node || typeof node !== 'object') return;
+      if (Array.isArray(node)) {
+        node.forEach(walk);
+        return;
+      }
+      if (node.type === 'Text') {
+        texts.push(node);
+      }
+      if (node.props?.children) {
+        walk(node.props.children);
+      }
+    };
+    walk(tree);
+
+    const descNode = texts.find(
+      (node) =>
+        typeof node.props?.children === 'string' &&
+        node.props.children.includes('First paragraph')
+    );
+    assert.ok(descNode);
+    assert.equal(descNode.props.numberOfLines, 2);
+    assert.equal(descNode.props.ellipsizeMode, 'tail');
+    assert.equal(
+      descNode.props.children,
+      'First paragraph about the bug. Second paragraph with full reproduction steps and extra details.'
+    );
+
+    tree.props.onPress();
+    assert.equal(tapped, true);
   });
 });

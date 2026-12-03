@@ -50,6 +50,9 @@ export const TaskCard: React.FC<TaskCardProps> = ({
 
   const isBug = task.type === 'bug';
   const statusColor = getStatusColor(task.status);
+  const previewDescription = (task.description || '')
+    .replace(/\s*\n+\s*/g, ' ')
+    .trim();
 
   return (
     <TouchableOpacity
@@ -147,9 +150,13 @@ export const TaskCard: React.FC<TaskCardProps> = ({
           </Text>
 
           {/* Description */}
-          {Boolean(task.description) && (
-            <Text style={[styles.description, { color: theme.colors.textSecondary }]}>
-              {task.description}
+          {Boolean(previewDescription) && (
+            <Text
+              style={[styles.description, { color: theme.colors.textSecondary }]}
+              numberOfLines={2}
+              ellipsizeMode="tail"
+            >
+              {previewDescription}
             </Text>
           )}
 
@@ -198,6 +205,7 @@ const styles = StyleSheet.create({
   },
   detailsColumn: {
     flex: 1,
+    minWidth: 0,
     marginLeft: 14,
   },
   headerRow: {

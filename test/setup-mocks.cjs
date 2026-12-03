@@ -162,6 +162,14 @@ const reactNativeMock = {
     currentState: 'active',
     addEventListener: () => ({ remove: () => {} }),
   },
+  View: 'View',
+  Text: 'Text',
+  TouchableOpacity: 'TouchableOpacity',
+  ScrollView: 'ScrollView',
+  ActivityIndicator: 'ActivityIndicator',
+  Modal: 'Modal',
+  SafeAreaView: 'SafeAreaView',
+  KeyboardAvoidingView: 'KeyboardAvoidingView',
 };
 
 const asyncStorageMock = {
