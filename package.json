@@ -37,7 +37,7 @@
   "homepage": "https://feeddo.dev",
   "repository": {
     "type": "git",
-    "url": "https://github.com/feeddo-support/feeddo_react_native"
+    "url": "git+https://github.com/feeddo-support/feeddo_react_native.git"
   },
   "peerDependencies": {
     "@react-native-async-storage/async-storage": ">=1.15.0",
